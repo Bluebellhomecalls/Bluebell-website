@@ -24,7 +24,7 @@ def call(url, body=None, fields=""):
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
-place_id = os.environ.get("PLACE_ID", "").strip()
+place_id = os.environ.get("PLACE_ID", "").strip() or "ChIJN7dnxs7nAYsR4fa4iHAyERc"  # derived from the listing's Maps feature id
 if not place_id:
     cands, seen = [], set()
     for q in ["Bluebell Home Calls Macclesfield", "Bluebell Home Calls", "Bluebell Home Calls 01625 267227",
