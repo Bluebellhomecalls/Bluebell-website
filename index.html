@@ -143,6 +143,13 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
 @media(prefers-reduced-motion:reduce){.rtrack,.live i{animation:none}}
 .rhead .stars{color:#F2A516;font-size:20px;letter-spacing:2px}
 .cbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.cbtns .btn{padding:13px 22px}.cbtns .wa{color:#1E7B45}
+
+.gbadge{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px 10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);box-shadow:0 4px 14px rgba(31,42,77,.08);vertical-align:top}.gbadge:hover{border-color:var(--indigo)}.gst{color:#F2A516;letter-spacing:1px;font-size:15px}
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center}#cookie[hidden]{display:none}
+.ckin{max-width:760px;width:100%;background:var(--navy);color:#fff;border-radius:20px;padding:20px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(31,42,77,.35)}
+.ckin b{font-size:17px}.ckin p{margin:4px 0 0;color:#D8DDF8;font-size:15px;line-height:1.5}
+.ckbtn button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;font-family:inherit}
+@media(max-width:600px){.ckin{flex-direction:column;align-items:stretch;text-align:left}.gbadge{margin-left:0}}
 </style>
 
 <main>
@@ -151,6 +158,7 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
 <div class="hero"><div class="wrap">
   <div>
     <div class="eyebrow">🌿 Family-run care in Macclesfield</div>
+    <a class="gbadge" href="https://share.google/jLEZ5ghoj2VgvLEnD" target="_blank" rel="noopener" aria-label="Rated 5 stars on Google. Read our reviews"><span class="gst" aria-hidden="true">★★★★★</span><span><b>Rated 5.0</b> on Google reviews</span></a>
     <h1>Kind, <em>dependable</em> care at home</h1>
     <p class="lead">Companionship, home help and specialist dementia support from a small local team, so you can carry on living the way you choose, in the home you love.</p>
     <div class="cta"><a class="btn" href="#contact">📞 Call 07306 386 686</a><a class="btn ghost" href="#services">See our services</a></div>
@@ -280,6 +288,7 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
 
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:10px"><span class="logo" style="width:22px;height:30px"></span>© 2026 Bluebell Home Calls · Macclesfield</span><span><a href="https://app.bluebellhomecalls.co.uk" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600">Client sign in</a></span></div></footer>
 
+<div id="cookie" role="dialog" aria-live="polite" aria-label="Cookie notice" hidden><div class="ckin"><div><b>This website uses cookies</b><p>We only use the essential cookies needed to keep this site working. We don't use advertising or tracking cookies.</p></div><div class="ckbtn"><button type="button" id="ckok">OK, got it</button></div></div></div>
 <script>
 (function(){
   var pages=['home','services','respite','areas','gallery','testimonials','jobs','contact'];
@@ -293,5 +302,10 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
   window.addEventListener('hashchange',show); show();
   document.getElementById('burger').addEventListener('click',function(){document.getElementById('nav').classList.toggle('open')});
 })();
+
+(function(){var c=document.getElementById('cookie'),k='bhc_cookie_ok',seen=false;
+try{seen=localStorage.getItem(k)==='1'}catch(e){}
+if(!seen){c.hidden=false}
+document.getElementById('ckok').addEventListener('click',function(){c.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}});})();
 </script>
 </body></html>
