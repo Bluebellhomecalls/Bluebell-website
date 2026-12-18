@@ -310,5 +310,19 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
 try{seen=localStorage.getItem(k)==='1'}catch(e){}
 if(!seen){c.hidden=false}
 document.getElementById('ckok').addEventListener('click',function(){c.hidden=true;try{localStorage.setItem(k,'1')}catch(e){}});})();
+
+(function(){
+  fetch('reviews-live.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;
+    if(d.rating){var t=d.rating.toFixed(1);document.querySelectorAll('.rev h2,.gbadge b').forEach(function(e){e.textContent=e.textContent.replace(/Rated [0-9.]+/,'Rated '+t)});}
+    var g=document.querySelector('#p-testimonials .rgrid');
+    if(!g||!d.reviews||!d.reviews.length)return;
+    function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    var h=d.reviews.map(function(r){var n=Math.max(1,Math.min(5,r.rating|0));
+      return '<figure class="rcard"><div class="stars" role="img" aria-label="'+n+' out of 5 stars">'+'★'.repeat(n)+'</div><blockquote>'+
+        String(r.text).split(/\n+/).map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+'</blockquote><figcaption>'+esc(r.name)+' <span>· Google review</span></figcaption></figure>'}).join('');
+    g.insertAdjacentHTML('afterbegin',h);
+  }).catch(function(){});
+})();
 </script>
 </body></html>
