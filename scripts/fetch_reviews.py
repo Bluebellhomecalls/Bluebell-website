@@ -26,12 +26,20 @@ def call(url, body=None, fields=""):
 
 place_id = os.environ.get("PLACE_ID", "").strip()
 if not place_id:
-    res = call("https://places.googleapis.com/v1/places:searchText",
-               {"textQuery": "Bluebell Home Calls Macclesfield"},
-               "places.id,places.displayName,places.googleMapsUri,places.userRatingCount,places.formattedAddress")
-    cands = res.get("places", [])
-    for p in cands:
-        print("candidate:", p.get("displayName", {}).get("text"), p.get("userRatingCount"), p.get("googleMapsUri"))
+    cands, seen = [], set()
+    for q in ["Bluebell Home Calls Macclesfield", "Bluebell Home Calls", "Bluebell Home Calls 01625 267227",
+              "bluebellhomecalls.co.uk", "home care Macclesfield Bluebell Home Calls Cheshire",
+              "Bluebell Home Calls Bollington", "Bluebell Home Calls Prestbury", "Bluebell Home Calls Wilmslow"]:
+        try:
+            res = call("https://places.googleapis.com/v1/places:searchText", {"textQuery": q, "pageSize": 20},
+                       "places.id,places.displayName,places.googleMapsUri,places.userRatingCount,places.formattedAddress,places.nationalPhoneNumber")
+        except Exception as e:
+            print("query failed:", q, e); continue
+        for p in res.get("places", []):
+            if p["id"] not in seen:
+                seen.add(p["id"]); cands.append(p)
+                print("candidate:", p.get("displayName", {}).get("text"), p.get("userRatingCount"),
+                      p.get("nationalPhoneNumber"), p.get("googleMapsUri", "")[:48])
     exact = [p for p in cands if "cid=" + CID in p.get("googleMapsUri", "")]
     named = [p for p in cands if "bluebell home calls" in p.get("displayName", {}).get("text", "").lower()]
     pick = exact or sorted(named, key=lambda p: p.get("userRatingCount", 0), reverse=True)
