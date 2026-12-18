@@ -27,12 +27,17 @@ def call(url, body=None, fields=""):
 place_id = os.environ.get("PLACE_ID", "").strip()
 if not place_id:
     res = call("https://places.googleapis.com/v1/places:searchText",
-               {"textQuery": "Bluebell Home Calls Macclesfield"}, "places.id,places.googleMapsUri")
-    for p in res.get("places", []):
-        if "cid=" + CID in p.get("googleMapsUri", ""):
-            place_id = p["id"]
-    if not place_id:
-        sys.exit("Could not find the Bluebell listing (CID %s)" % CID)
+               {"textQuery": "Bluebell Home Calls Macclesfield"},
+               "places.id,places.displayName,places.googleMapsUri,places.userRatingCount,places.formattedAddress")
+    cands = res.get("places", [])
+    for p in cands:
+        print("candidate:", p.get("displayName", {}).get("text"), p.get("userRatingCount"), p.get("googleMapsUri"))
+    exact = [p for p in cands if "cid=" + CID in p.get("googleMapsUri", "")]
+    named = [p for p in cands if "bluebell home calls" in p.get("displayName", {}).get("text", "").lower()]
+    pick = exact or sorted(named, key=lambda p: p.get("userRatingCount", 0), reverse=True)
+    if not pick or not pick[0].get("userRatingCount"):
+        sys.exit("Could not find the Bluebell listing with reviews")
+    place_id = pick[0]["id"]
 
 d = call("https://places.googleapis.com/v1/places/" + place_id, fields="rating,userRatingCount,reviews")
 
