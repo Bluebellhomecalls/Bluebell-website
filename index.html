@@ -330,7 +330,7 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
   function page(h){
     if(!on||h===last)return; last=h;
     var url=location.origin+'/'+(h==='home'?'':h)+location.search;
-    gtag('set',{page_location:url});
+    gtag('set',{page_location:url,page_title:h.charAt(0).toUpperCase()+h.slice(1)});
     gtag('event','page_view',{page_title:h.charAt(0).toUpperCase()+h.slice(1),page_location:url});
   }
   function start(){
@@ -339,8 +339,10 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
       window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
       gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
       gtag('js',new Date());
-      gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:31536000});
+      gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:31536000});
       var t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(t);
+      /* Google's tag counts the first view itself, always as the home page, so don't send home again. */
+      if(current()==='home')last='home';
     }
     page(current());
   }
