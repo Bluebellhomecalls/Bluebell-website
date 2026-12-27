@@ -56,40 +56,33 @@ TOWNS = {
  "macclesfield": dict(name="Macclesfield", lead="We're a Macclesfield family business, based on Prestbury Road. Our Personal Assistants visit people at home all over the town.",
   local="<p>Macclesfield is home for us, so we know the practical things: which car park is closest to the clinic at Macclesfield District General, when the market makes the town centre busy, and where to find a bench in West Park.</p><p>Visits here are often a mix. We might do the shopping and the ironing, then walk along the canal or go for a coffee in town.</p>",
   places=[("Coffee, company and music","The Music Café at the Hope Centre is on Tuesday afternoons, and the Sunshine Social Club has live entertainment at Broken Cross Club on the second Friday of the month."),
-   (HOSPICE[0],HOSPICE[1].format("Macclesfield")),("Tytherington Golden Memories","A group for people living with dementia, on the first Tuesday morning of the month at Tytherington Family Worship Church.")],
-  near=["prestbury","bollington","congleton"]),
+   (HOSPICE[0],HOSPICE[1].format("Macclesfield")),("Tytherington Golden Memories","A group for people living with dementia, on the first Tuesday morning of the month at Tytherington Family Worship Church.")]),
  "bollington": dict(name="Bollington", lead="Companionship and practical help at home in Bollington, from a small team a few miles down the road in Macclesfield.",
   local="<p>Bollington has a lot going for it if you can get about: the canal, the Middlewood Way and plenty of friendly cafés. Its hills and terraces are harder work once your knees or your confidence start to go.</p><p>That's where a regular visit helps. We can carry the shopping up the steps, drive you to an appointment in Macclesfield, or take you along the flat stretch of the Middlewood Way on a dry day.</p>",
   places=[("Coffee and chat for people living with dementia","Meets at Bollington Library on Palmerston Street on Wednesdays at 2pm. Families and carers are welcome too."),
-   ("The Bridgend Centre","A community centre in the middle of Bollington, with activities for local people."),("MHA Communities Cheshire East","Lunch clubs, social groups and outings for people aged 55 and over, including in Bollington.")],
-  near=["macclesfield","prestbury","poynton"]),
+   ("The Bridgend Centre","A community centre in the middle of Bollington, with activities for local people."),("MHA Communities Cheshire East","Lunch clubs, social groups and outings for people aged 55 and over, including in Bollington.")]),
  "prestbury": dict(name="Prestbury", lead="Our office is on Prestbury Road, so the village is one of the closest places we visit. Discreet, dependable help from people you'll get to know.",
   local="<p>If you've lived in the same house for decades, you probably want to stay there. Often it's the house and garden that become the difficulty. A few hours of help each week with the cleaning, ironing, meals and lighter gardening can make the difference.</p><p>We're also happy to provide company for a walk by the Bollin, lunch in the village or a trip into Macclesfield or Wilmslow.</p>",
   places=[("Prestbury Library","In the Reading Room, open on Tuesdays and on Friday mornings, with large print books and help for reading groups."),
-   (HOSPICE[0],HOSPICE[1].format("Macclesfield, Wilmslow and Poynton")),("Groups in Macclesfield and Bollington","Both are a short drive away, and we can take you and stay with you. See our <a href=\"/areas/macclesfield/\">Macclesfield</a> and <a href=\"/areas/bollington/\">Bollington</a> pages.")],
-  near=["macclesfield","bollington","alderley-edge"]),
+   (HOSPICE[0],HOSPICE[1].format("Macclesfield, Wilmslow and Poynton")),("Groups in Macclesfield and Bollington","Both are a short drive away, and we can take you and stay with you. See our <a href=\"/areas/macclesfield/\">Macclesfield</a> and <a href=\"/areas/bollington/\">Bollington</a> pages.")]),
  "alderley-edge": dict(name="Alderley Edge", lead="Friendly, reliable help at home in Alderley Edge, with the same Personal Assistant wherever possible.",
   local="<p>You might have a parent in Alderley Edge who is managing well but spends too much time alone. A visit once or twice a week gives them company and gives you a second pair of eyes.</p><p>We can go with them to the shops on London Road, drive them to appointments, or keep on top of the house so the weekend is for seeing each other and not for chores.</p>",
   places=[("Alderley Edge Library","At 44a London Road. Its reading group meets on the last Wednesday of the month at 11.30am."),
-   ("Alderley Edge Luncheon Club","A long-running club for a meal and company. Ask at the library or the parish council for details."),("Dementia café in Wilmslow","The In Together café is the next town along. Details are on our <a href=\"/areas/wilmslow/\">Wilmslow page</a>.")],
-  near=["wilmslow","prestbury","macclesfield"]),
+   ("Alderley Edge Luncheon Club","A long-running club for a meal and company. Ask at the library or the parish council for details."),("Dementia café in Wilmslow","The In Together café is the next town along. Details are on our <a href=\"/areas/wilmslow/\">Wilmslow page</a>.")]),
  "wilmslow": dict(name="Wilmslow", lead="Companionship, home help and respite visits in Wilmslow, without a long contract or a different face every week.",
   local="<p>A visit can fill the gap between seeing family: a proper lunch in the middle of the week, a lift to the GP, or a walk round The Carrs with someone to talk to.</p><p>If you work, or commute to Manchester, we can cover the hours when you can't be there. You'll be able to read how the visit went in our free app before you get home.</p>",
   places=[("In Together dementia café","For people living with dementia and those who care for them, on Monday afternoons at Wilmslow Methodist Church on Water Lane. Places must be booked: ring the church office on <a href=\"tel:+441625528892\">01625 528 892</a>."),
-   (HOSPICE[0],HOSPICE[1].format("Wilmslow"))],
-  near=["alderley-edge","poynton","prestbury"]),
+   (HOSPICE[0],HOSPICE[1].format("Wilmslow"))]),
  "congleton": dict(name="Congleton", lead="Practical help and good company at home in Congleton, for a few hours a week or a one-off visit.",
   local="<p>Congleton has plenty going on for older people. The hard part is often getting there. We can drive you, come in with you and bring you home again.</p><p>On quieter days we can help with the shopping and housework, or go for a stroll in Congleton Park or round Astbury Mere.</p>",
   places=[("Time Out Group","For people with early-stage dementia and their carers, on Thursdays at Bromley Farm Community Centre, with a hot lunch. There is a charge."),
    ("Dementia café and singing in Astbury","East Cheshire Hospice runs a dementia café, a singing group and seated exercise on Friday afternoons at Astbury Village Hall. Ring <a href=\"tel:+441625666990\">01625 666 990</a>."),
-   ("Exercise to Music","Gentle exercise on Wednesday mornings at St John's Community Centre on Buxton Old Road, with a chair if you'd like one.")],
-  near=["macclesfield"]),
+   ("Exercise to Music","Gentle exercise on Wednesday mornings at St John's Community Centre on Buxton Old Road, with a chair if you'd like one.")]),
  "poynton": dict(name="Poynton", lead="Help at home in Poynton from a small Cheshire team, whether that's a weekly clean and a chat or a break for a family carer.",
   local="<p>Poynton has worked hard to be a dementia-friendly town, and there are good local groups if you have someone to go with. We can be that someone.</p><p>We also help with the everyday things: shopping on Park Lane, meals, laundry, and lifts to appointments in Macclesfield or Stockport.</p>",
   places=[("Poynton Golden Memories","Singing, games, crafts and lunch for people living with dementia and their carers, on alternate Wednesdays at Poynton Civic Hall. There is a charge."),
    ("Living Well","A friendly drop-in open to everyone, on alternate Tuesday afternoons at St George's Church Hall."),
-   ("Poynton's dementia guide","The town council publishes a <a href=\"https://www.poyntontowncouncil.gov.uk/Dementia_Friendly_Town_35282.aspx\" target=\"_blank\" rel=\"noopener\">guide to local groups and support</a>.")],
-  near=["bollington","wilmslow","macclesfield"]),
+   ("Poynton's dementia guide","The town council publishes a <a href=\"https://www.poyntontowncouncil.gov.uk/Dementia_Friendly_Town_35282.aspx\" target=\"_blank\" rel=\"noopener\">guide to local groups and support</a>.")]),
 }
 
 def opts(items, picked=""):
@@ -188,7 +181,7 @@ def town_page(slug, t):
     desc = f"Home help, companionship, dementia support and respite visits in {n} from a small family-run team. No contracts. Call 01625 267 227."
     tiles = "".join(f'<a class="tile" href="/services/{k}/" style="text-decoration:none;color:inherit"><div class="n">{s["icon"]}</div><h3>{s["name"]}</h3><p>{esc(s["does"][0])}. {esc(s["does"][1])}.</p></a>' for k, s in SERVICES.items())
     places = "".join(f"<li><b>{esc(h)}</b>{b}</li>" for h, b in t["places"])
-    near = "".join(f'<a href="/areas/{k}/">{TOWNS[k]["name"]}</a>' for k in t["near"])
+    near = "".join(f'<a href="/areas/{k}/">{o["name"]}</a>' for k, o in TOWNS.items() if k != slug)
     main = top("Areas", "areas", (f"Home help and companionship in {n}", n), esc(t["lead"]), form(town=n)) + f'''
 <div class="body">
 <section class="sec"><div class="wrap two"><div><h2>Help that suits life in {n}</h2>{t["local"]}</div><div class="pic" role="img" aria-label="An older woman and a younger woman smiling at each other"></div></div></section>
