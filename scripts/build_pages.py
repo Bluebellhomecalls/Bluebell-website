@@ -203,6 +203,29 @@ for p, text in pages:
 write("/thank-you/", shell("/thank-you/", "Thank you", "We'll ring you back.", f'<div class="pagehead"><div class="wrap"><h1>Thank you. We’ll ring you back.</h1><p class="sub">If you’d rather not wait, call us on <a href="tel:+441625267227"><b>01625 267 227</b></a>.</p><p style="margin-top:26px"><a class="btn" href="/">Back to the home page</a></p></div></div>', index=False))
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in ["/"] + [p for p, _ in pages]) + "</urlset>\n")
 
+# Short addresses for posts and profiles. Each one goes straight to the home page with tags that tell Google Analytics where
+# the visit came from. "social" keeps free posts apart from the paid Facebook ads, which use "paid_social".
+SHORT = {
+    "fb": ("facebook", "social", "page_posts"),
+    "fbgroup": ("facebook", "social", "group_posts"),
+    "fbpage": ("facebook", "social", "page_profile"),
+    "ig": ("instagram", "social", "profile"),
+}
+for slug, (source, medium, campaign) in SHORT.items():
+    to = f"/?utm_source={source}&utm_medium={medium}&utm_campaign={campaign}"
+    write(f"/{slug}/", f'''<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bluebell Home Calls</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Bluebell Home Calls | Home help and companionship in Macclesfield">
+<meta property="og:description" content="Friendly, dependable home help and companionship in Macclesfield and Cheshire, from a small family-run team. Call 01625 267 227.">
+<meta property="og:image" content="{SITE}/img/about.jpg">
+<script>location.replace("{to}")</script>
+<noscript><meta http-equiv="refresh" content="0;url={esc(to)}"></noscript>
+</head><body><p><a href="{esc(to)}">Go to the Bluebell Home Calls website</a></p></body></html>
+''')
+
 # The same form on the home page's Contact section, between its two markers.
 home = os.path.join(ROOT, "index.html")
 s = open(home, encoding="utf-8").read()
