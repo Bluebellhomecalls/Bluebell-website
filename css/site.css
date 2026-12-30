@@ -121,11 +121,11 @@ nav.main a.on{background:var(--cream);color:var(--navy);font-weight:600}
 .cbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.cbtns .btn{padding:13px 22px}.cbtns .wa{color:#1E7B45}
 
 .gbadge{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px 10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);box-shadow:0 4px 14px rgba(31,42,77,.08);vertical-align:top}.gbadge:hover{border-color:var(--indigo)}.gst{color:#F2A516;letter-spacing:1px;font-size:15px}
-#cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center}#cookie[hidden]{display:none}
-.ckin{max-width:760px;width:100%;background:var(--navy);color:#fff;border-radius:20px;padding:20px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;box-shadow:0 20px 50px rgba(31,42,77,.35)}
-.ckin b{font-size:17px}.ckin p{margin:4px 0 0;color:#D8DDF8;font-size:15px;line-height:1.5}
-.ckbtn{display:flex;gap:10px}.ckbtn button{flex:1;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;font-family:inherit}
-@media(max-width:600px){.ckin{flex-direction:column;align-items:stretch;text-align:left}.gbadge{margin-left:0}}
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;display:flex;justify-content:center}#cookie:before{content:"";position:fixed;inset:0;background:rgba(31,42,77,.45);pointer-events:none}#cookie[hidden]{display:none}
+.ckin{position:relative;max-width:820px;width:100%;max-height:calc(100vh - 32px);overflow:auto;background:var(--navy);color:#fff;border-radius:24px;padding:36px 40px;display:flex;flex-direction:column;gap:26px;box-shadow:0 20px 50px rgba(31,42,77,.35)}
+.ckin b{display:block;font-size:28px;line-height:1.25}.ckin p{margin:12px 0 0;color:#D8DDF8;font-size:18px;line-height:1.55}
+.ckbtn{display:flex;gap:14px}.ckbtn button{flex:1;background:#fff;color:var(--navy);border:0;border-radius:999px;padding:18px 16px;font-weight:700;font-size:19px;cursor:pointer;white-space:nowrap;font-family:inherit}
+@media(max-width:600px){.ckin{padding:28px 22px 22px;gap:22px}.ckin b{font-size:25px}.ckbtn{gap:10px}.ckbtn button{font-size:17px;padding:18px 8px}.gbadge{margin-left:0}}
 
 /* Town and service pages */
 .split{background:linear-gradient(180deg,var(--mist),var(--cream));padding:44px 0 72px}
